@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Chemistry Mock Test - Part 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fce4ec; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #880e4f, #ad1457); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #f8bbd0; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f48fb1; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #880e4f; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fce4ec; border-color: #880e4f; }
+        #submit-btn { width: 100%; padding: 15px; background: #880e4f; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #880e4f; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #880e4f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Chemistry Paper-2: Part 1</h1>
+        <p>Matter and its States - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #880e4f; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #880e4f;">Chemistry Part 1 Results</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The process of change of a solid directly into gas is: | ఘనపదార్థం నేరుగా వాయువుగా మారే ప్రక్రియను ఏమంటారు?", options: ["Evaporation | బాష్పీభవనం", "Condensation | సాంద్రీకరణం", "Sublimation | ఉత్పతనం", "Freezing"], correct: 2 },
+        { q: "2. Which of the following is a pure substance? | క్రింది వాటిలో స్వచ్ఛమైన పదార్థం ఏది?", options: ["Air | గాలి", "Milk | పాలు", "Distilled Water | స్వేదన జలం", "Brass | ఇత్తడి"], correct: 2 },
+        { q: "3. A mixture of oil and water can be separated using: | నూనె మరియు నీటి మిశ్రమాన్ని దేని ద్వారా వేరు చేయవచ్చు?", options: ["Filter paper", "Separating funnel | వేరుచేసే గరాటు", "Distillation", "Sublimation"], correct: 1 },
+        { q: "4. The property of gases that allows them to be filled in small cylinders is: | వాయువులను చిన్న సిలిండర్లలో నింపడానికి తోడ్పడే వాటి గుణం ఏది?", options: ["Fluidity", "Rigidity", "Compressibility | సంపీడ్యత", "Diffusion"], correct: 2 },
+        { q: "5. Which state of matter has a definite shape and volume? | ఏ పదార్థ స్థితికి కచ్చితమైన ఆకారం మరియు ఘనపరిమాణం ఉంటాయి?", options: ["Solid | ఘనం", "Liquid | ద్రవం", "Gas | వాయువు", "Plasma"], correct: 0 },
+        { q: "6. The process used to separate cream from milk is: | పాలనుండి మీగడను వేరుచేయడానికి ఉపయోగించే పద్ధతి?", options: ["Filtration", "Centrifugation | సెంట్రిఫ్యూగేషన్", "Evaporation", "Crystallization"], correct: 1 },
+        { q: "7. Which of the following is a physical change? | క్రింది వాటిలో భౌతిక మార్పు ఏది?", options: ["Burning of paper | కాగితం కాల్చడం", "Rusting of iron | ఇనుము తుప్పు పట్టడం", "Melting of ice | మంచు కరగడం", "Curdling of milk"], correct: 2 },
+        { q: "8. The spreading of smell of perfume in a room is due to: | గదిలో పెర్ఫ్యూమ్ వాసన వ్యాపించడానికి కారణం ఏమిటి?", options: ["Evaporation", "Diffusion | వ్యాపనం", "Condensation", "Sublimation"], correct: 1 },
+        { q: "9. A solution in which no more solute can be dissolved is: | ఇక ఏమాత్రం ద్రావితాన్ని కరిగించుకోలేని ద్రావణాన్ని ఏమంటారు?", options: ["Dilute solution", "Saturated solution | సంతృప్త ద్రావణం", "Unsaturated solution", "Colloid"], correct: 1 },
+        { q: "10. Which method is best to separate salt from sea water? | సముద్రపు నీటి నుండి ఉప్పును వేరు చేయడానికి ఉత్తమ పద్ధతి ఏది?", options: ["Filtration", "Distillation", "Evaporation | బాష్పీభవనం", "Sedimentation"], correct: 2 },
+        { q: "11. 'Tyndall effect' is shown by which of the following? | 'టిండాల్ ప్రభావం' వేటి ద్వారా ప్రదర్శించబడుతుంది?", options: ["True solution", "Colloids | కొల్లాయిడ్లు (నైష్యందాలు)", "Pure water", "Salt solution"], correct: 1 },
+        { q: "12. Dry ice is: | డ్రై ఐస్ అనగా ఏమిటి?", options: ["Solid Nitrogen", "Solid Carbon dioxide | ఘన కార్బన్ డై ఆక్సైడ్", "Liquid Hydrogen", "Ice with salt"], correct: 1 },
+        { q: "13. The technique used to separate colors in ink is: | సిరాలోని రంగులను వేరు చేయడానికి ఉపయోగించే సాంకేతికత?", options: ["Distillation", "Chromatography | క్రోమాటోగ్రఫీ", "Filtration", "Centrifugation"], correct: 1 },
+        { q: "14. Which of the following is a chemical change? | క్రింది వాటిలో రసాయన మార్పు ఏది?", options: ["Boiling of water", "Digestion of food | ఆహారం జీర్ణం అవ్వడం", "Breaking of glass", "Glow of a bulb"], correct: 1 },
+        { q: "15. The kinetic energy of particles is maximum in: | కణాల గతిజ శక్తి దేనిలో అత్యధికంగా ఉంటుంది?", options: ["Solids", "Liquids", "Gases | వాయువులు", "All equal"], correct: 2 },
+        { q: "16. Miscible liquids with different boiling points are separated by: | వేర్వేరు మరిగే స్థానాలు గల కలిసే ద్రవాలను ఎలా వేరు చేస్తారు?", options: ["Filtration", "Fractional Distillation | ఆంశిక స్వేదనం", "Centrifugation", "Sublimation"], correct: 1 },
+        { q: "17. Which gas is used in LPG cylinders for cooking? | వంట కోసం వాడే LPG సిలిండర్లలో ప్రధానంగా ఉండే వాయువు?", options: ["Methane", "Butane | బ్యూటెన్", "Hydrogen", "Oxygen"], correct: 1 },
+        { q: "18. Tincture of iodine is a solution of iodine in: | టింక్చర్ అయోడిన్ లో ద్రావణి ఏది?", options: ["Water", "Alcohol | ఆల్కహాల్", "Oil", "Ether"], correct: 1 },
+        { q: "19. The fourth state of matter is: | పదార్థం యొక్క నాలుగవ స్థితి ఏది?", options: ["Gas", "Plasma | ప్లాస్మా", "Bose-Einstein Condensate", "Liquid"], correct: 1 },
+        { q: "20. What is the boiling point of water in Kelvin scale? | కెల్విన్ స్కేలులో నీటి మరిగే స్థానం ఎంత?", options: ["273 K", "373 K | 373 K", "100 K", "0 K"], correct: 1 },
+        { q: "21. A mixture of sand and ammonium chloride is separated by: | ఇసుక మరియు అమ్మోనియం క్లోరైడ్ మిశ్రమాన్ని ఎలా వేరు చేస్తారు?", options: ["Filtration", "Sublimation | ఉత్పతనం", "Distillation", "Magnet"], correct: 1 },
+        { q: "22. The component present in large amount in a solution is: | ద్రావణంలో ఎక్కువ మొత్తంలో ఉండే భాగం ఏది?", options: ["Solute | ద్రావితం", "Solvent | ద్రావణి", "Precipitate", "Residue"], correct: 1 },
+        { q: "23. Alloys are considered as: | మిశ్రమ లోహాలను (Alloys) ఏమంటారు?", options: ["Compounds", "Homogeneous mixtures | సజాతీయ మిశ్రమాలు", "Heterogeneous mixtures", "Pure substances"], correct: 1 },
+        { q: "24. Fog and Clouds are examples of: | పొగమంచు మరియు మేఘాలు దేనికి ఉదాహరణలు?", options: ["Sol", "Aerosol | ఏరోసోల్", "Emulsion", "Gel"], correct: 1 },
+        { q: "25. The SI unit of temperature is: | ఉష్ణోగ్రత యొక్క SI ప్రమాణం ఏది?", options: ["Celsius", "Fahrenheit", "Kelvin | కెల్విన్", "Joule"], correct: 2 },
+        { q: "26. Boiling is a ____ phenomenon. | మరిగించడం (Boiling) అనేది ఒక ____ ప్రక్రియ.", options: ["Surface", "Bulk | బల్క్ (మొత్తం పదార్థం)", "Atomic", "None"], correct: 1 },
+        { q: "27. Latent heat of fusion is related to: | ద్రవీభవన గుప్త ఉష్ణం దేనికి సంబంధించింది?", options: ["Liquid to Gas", "Solid to Liquid | ఘనం నుండి ద్రవం", "Gas to Liquid", "Solid to Gas"], correct: 1 },
+        { q: "28. Which of the following is a metalloid? | క్రింది వాటిలో అర్ధలోహం ఏది?", options: ["Iron", "Copper", "Silicon | సిలికాన్", "Gold"], correct: 2 },
+        { q: "29. Elements are defined as substances that cannot be broken down further by: | మూలకాలను వేటి ద్వారా విడగొట్టలేము?", options: ["Physical means", "Chemical means | రసాయన పద్ధతులు", "Both | రెండూ", "None"], correct: 1 },
+        { q: "30. Brass is a mixture of: | ఇత్తడి (Brass) వేటి మిశ్రమం?", options: ["Copper & Tin", "Copper & Zinc | రాగి మరియు జింక్", "Iron & Carbon", "Lead & Tin"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
